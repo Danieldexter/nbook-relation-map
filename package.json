@@ -1,0 +1,32 @@
+{
+  "publisher": "danieldexter",
+  "name": "relation-map",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Danieldexter/nbook-relation-map.git"
+  },
+  "l10n": {
+    "source": "zh-CN"
+  },
+  "scripts": {
+    "build": "NODE_ENV=production nbooke build --clean",
+    "package": "bun run build && python3 scripts/package.py",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "d3-force": "3.0.0",
+    "typebox": "1.4.8",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@notnotype/nb-plugin-sdk": "0.19.2",
+    "@types/d3-force": "^3.0.10",
+    "@types/node": "^22.0.0",
+    "vue-tsc": "^3.1.0",
+    "typescript": "~5.9.3"
+  }
+}
