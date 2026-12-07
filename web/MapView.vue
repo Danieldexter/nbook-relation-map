@@ -34,5 +34,5 @@ async function open(target: ContentMapTarget) {
     </section>
 </template>
 <style scoped>
-.map-view { min-width:0; height:100%; overflow:auto; padding:8px; box-sizing:border-box; }
+.map-view { display:flex; flex-direction:column; min-width:0; min-height:0; height:100%; overflow:auto; padding:8px; box-sizing:border-box; }
 </style>

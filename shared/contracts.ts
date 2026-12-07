@@ -2,7 +2,7 @@ import {definePlugin, remoteService} from "@notnotype/nb-plugin-sdk";
 import {Type} from "typebox";
 import type {Static} from "typebox";
 
-export const plugin = definePlugin({id:"danieldexter.relation-map", version:"0.1.0", locations:["browser","project"]});
+export const plugin = definePlugin({id:"danieldexter.relation-map", version:"0.2.0", locations:["browser","project"]});
 const text = Type.String();
 const kind = Type.Union([Type.Literal("person"),Type.Literal("organization"),Type.Literal("line"),Type.Literal("event"),Type.Literal("plan"),Type.Literal("chapter"),Type.Literal("note")]);
 const via = Type.Union([Type.Literal("named"),Type.Literal("event"),Type.Literal("line"),Type.Literal("participant"),Type.Literal("placed"),Type.Literal("told")]);
