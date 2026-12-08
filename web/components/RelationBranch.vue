@@ -8,8 +8,9 @@ import type {ContentMapNode, ContentMapTarget} from "../content-map";
 import type {RelationDrafts} from "../relation-drafts";
 import {useRelationRows} from "../relation-rows";
 import {usePlotText} from "../text";
+import type {relationNetwork} from "../relation-network";
 
-const props = defineProps<{node: MapEntity; focusId?: string; path: readonly string[]; reads: CanonReads; client: PlotAuthorClient; chapters: ReadonlyMap<string, ContentMapNode>; drafts?: RelationDrafts; draftId?: string}>();
+const props = defineProps<{node: MapEntity; focusId?: string; path: readonly string[]; reads: CanonReads; client: PlotAuthorClient; chapters: ReadonlyMap<string, ContentMapNode>; drafts?: RelationDrafts; draftId?: string; ideaGraph: ReturnType<typeof relationNetwork>}>();
 const emit = defineEmits<{open: [target: ContentMapTarget]; focus: [node: MapEntity]; edit: [node: MapEntity]; revise: [id: string]}>();
 const text = usePlotText();
 const expanded = shallowRef(!props.path.length);
@@ -26,10 +27,18 @@ const draftRows = computed(() => {
         const incoming = edge.to.id === props.node.id;
         if (!incoming && edge.from.id !== props.node.id) continue;
         const other = incoming ? edge.from : edge.to;
+        const live = props.ideaGraph.nodes.get(other.id);
+        if (other.id.startsWith("idea:") && !live) continue;
         const note = other.kind === "note" && data?.notes.find(n => n.id === other.id);
-        rows.push({node: note ? {...other, name:note.text} : other, via: "named", label: edge.label, incoming, draftId: edge.id});
+        rows.push({node: live ?? (note ? {...other, name: note.text} : other), via: "named", label: edge.label, incoming, draftId: edge.id});
     }
     for (const n of data?.notes ?? []) if (n.owner === props.node.id) rows.push({node: {kind: "note", id: n.id, name: n.text}, draftId: n.id});
+    if (manualOnly.value) for (const e of props.ideaGraph.edges) {
+        const incoming = e.to === props.node.id;
+        if (!incoming && e.from !== props.node.id) continue;
+        const node = props.ideaGraph.nodes.get(incoming ? e.from : e.to);
+        if (node) rows.push({node, via: "named", label: text(e.via === "causes" ? "ideas.causes" : "ideas.related"), incoming});
+    }
     return rows;
 });
 const rows = computed<readonly (RelationRow & {draftId?: string})[]>(() => [...draftRows.value, ...list.state.value?.items ?? []]);
@@ -51,7 +60,7 @@ function more() {
     if (rows.value.length < limit.value && list.state.value?.more) list.more();
 }
 // 手工边保存引用。条目改名以后显示现在的名字，条目缺失时仍能辨认原先的构思。
-const referenced = props.reads.useRead("entry", () => props.draftId && !props.node.id.startsWith("local:") && ["person","organization","line"].includes(props.node.kind) ? {id: props.node.id, mode: "actual"} : null);
+const referenced = props.reads.useRead("entry", () => props.draftId && !props.node.id.startsWith("local:") && ["person", "organization", "line"].includes(props.node.kind) ? {id: props.node.id, mode: "actual"} : null);
 const title = computed(() => props.node.kind === "chapter" ? text("map.chapter", {id: props.node.name, title: chapter.value?.label ?? ""}) : referenced.value?.data?.view?.name ?? props.node.name);
 const keyOf = (r: RelationRow & {draftId?: string}) => r.draftId ?? JSON.stringify([r.node.id, r.via, r.label, r.incoming]);
 </script>
@@ -95,7 +104,7 @@ const keyOf = (r: RelationRow & {draftId?: string}) => r.draftId ?? JSON.stringi
                         <span v-if="r.label || r.node.kind === 'chapter'" class="edge">
                             {{ r.incoming ? '←' : '→' }} {{ r.label || text(r.via === 'told' ? 'relations.edge.told' : 'relations.edge.placed') }}<template v-if="r.draftId && r.label"> · {{ text('relations.draft') }}</template>
                         </span>
-                        <RelationBranch :node="r.node" :draft-id="r.draftId" :focus-id="focusId" :path="[...path, node.id]" :reads="reads" :client="client" :chapters="chapters" :drafts="drafts" @focus="emit('focus', $event)" @open="emit('open', $event)" @edit="emit('edit', $event)" @revise="emit('revise', $event)" />
+                        <RelationBranch :node="r.node" :draft-id="r.draftId" :focus-id="focusId" :path="[...path, node.id]" :reads="reads" :client="client" :chapters="chapters" :drafts="drafts" :idea-graph="ideaGraph" @focus="emit('focus', $event)" @open="emit('open', $event)" @edit="emit('edit', $event)" @revise="emit('revise', $event)" />
                     </li>
                 </ul>
             </section>

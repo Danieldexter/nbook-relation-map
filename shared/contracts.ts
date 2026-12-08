@@ -1,9 +1,12 @@
-import {definePlugin, remoteService} from "@notnotype/nb-plugin-sdk";
+import {definePlugin, defineRemoteService, remoteService} from "@notnotype/nb-plugin-sdk";
 import {Type} from "typebox";
 import type {Static} from "typebox";
 
-export const plugin = definePlugin({id:"danieldexter.relation-map", version:"0.2.0", locations:["browser","project"]});
+export const plugin = definePlugin({id:"danieldexter.relation-map", version:"0.3.0", locations:["browser","project"]});
 const text = Type.String();
+export const plotAuthor = defineRemoteService({id: "nbook.plot/author", version: 1, provider: "project", callers: ["browser"], events: {}, methods: {
+    plotLines: {input: Type.Object({}), output: Type.Object({items: Type.Array(text), names: Type.Record(text, Type.Object({name: text}))}), effect: "read", errors: {plot: Type.Object({code: text})}},
+}});
 const kind = Type.Union([Type.Literal("person"),Type.Literal("organization"),Type.Literal("line"),Type.Literal("event"),Type.Literal("plan"),Type.Literal("chapter"),Type.Literal("note")]);
 const via = Type.Union([Type.Literal("named"),Type.Literal("event"),Type.Literal("line"),Type.Literal("participant"),Type.Literal("placed"),Type.Literal("told")]);
 const entity = Type.Object({id:text,name:text,kind});

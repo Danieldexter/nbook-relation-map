@@ -1,4 +1,5 @@
 import type {GraphItem, MapEntity, RelationEdge} from "../core/author/relation-map";
+import type {Board} from "./idea-board";
 import type {Drafts} from "./relation-drafts";
 import type {ContentMapNode, ContentMapTarget} from "./content-map";
 import type {usePlotText} from "./text";
@@ -25,7 +26,7 @@ export function edgeTitle(e: NetworkEdge, text: ReturnType<typeof usePlotText>) 
 }
 
 /** ID 标识实体，两个同名人物各自保留。已删除的灵感卡片不会因旧连线快照重新出现。 */
-export function relationNetwork(items: readonly GraphItem[], chapters: Iterable<string>, drafts?: Drafts) {
+export function relationNetwork(items: readonly GraphItem[], chapters: Iterable<string>, drafts?: Drafts, ideas?: Board) {
     const nodes = new Map<string, MapEntity>();
     const edges: NetworkEdge[] = [];
     for (const item of items) {
@@ -34,6 +35,12 @@ export function relationNetwork(items: readonly GraphItem[], chapters: Iterable<
     }
     for (const id of chapters) nodes.set("chapter:" + id, {id: "chapter:" + id, kind: "chapter", name: id});
     for (const root of drafts?.roots ?? []) nodes.set(root.id, root);
+    for (const card of ideas?.cards ?? []) {
+        const id = "idea:" + card.id;
+        nodes.set(id, {id, name: card.text, kind: "note"});
+        for (const chapter of card.chapters) edges.push({from: id, to: "chapter:" + chapter, via: "related"});
+    }
+    for (const link of ideas?.links ?? []) edges.push({from: "idea:" + link.from, to: "idea:" + link.to, via: link.kind});
     for (const note of drafts?.notes ?? []) {
         nodes.set(note.id, {id: note.id, name: note.text, kind: "note"});
         edges.push({from: note.owner, to: note.id, via: "idea"});

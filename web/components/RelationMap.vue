@@ -12,16 +12,18 @@ import RelationBranch from "./RelationBranch.vue";
 import RelationNetwork from "./RelationNetwork.vue";
 import RelationComparison from "./RelationComparison.vue";
 import {relationNetwork} from "../relation-network";
+import type {IdeaBoard} from "../idea-board";
 
-const props = defineProps<{reads: CanonReads; client: PlotAuthorClient; chapters: ReadonlyMap<string, ContentMapNode>; getDrafts: () => RelationDrafts}>();
+const props = defineProps<{reads: CanonReads; client: PlotAuthorClient; chapters: ReadonlyMap<string, ContentMapNode>; getDrafts?: () => RelationDrafts; ideas?: IdeaBoard; initialRoot?: MapEntity | null}>();
 const emit = defineEmits<{open: [target: ContentMapTarget]}>();
 const text = usePlotText();
-const drafts = props.getDrafts();
+const drafts = props.getDrafts?.();
+const ideaGraph = computed(() => relationNetwork([], props.chapters.keys(), undefined, props.ideas?.board.value));
 const writable = computed(() => drafts?.writable.value === true);
-const selected = shallowRef<MapEntity | null>(null);
+const selected = shallowRef<MapEntity | null>(props.initialRoot ?? null);
 const comparisons = shallowRef<MapEntity[]>([]);
 const columns = computed(() => selected.value ? [selected.value, ...comparisons.value] : comparisons.value);
-const focus = shallowRef<MapEntity | null>(null);
+const focus = shallowRef<MapEntity | null>(props.initialRoot ?? null);
 const mode = shallowRef("tree");
 const treeZoom = shallowRef(100);
 const canvas = shallowRef<HTMLElement | null>(null);
@@ -113,7 +115,7 @@ watch(pages.state, state => {
     if (state?.more && !state.stale && !state.error) pages.more();
 }, {immediate: true, flush: "post"});
 const loadingGraph = computed(() => !pages.state.value || pages.state.value.loading || pages.state.value.more);
-const graph = computed(() => relationNetwork(pages.state.value?.items ?? [], props.chapters.keys(), drafts?.board.value));
+const graph = computed(() => relationNetwork(pages.state.value?.items ?? [], props.chapters.keys(), drafts?.board.value, props.ideas?.board.value));
 
 const compareQuery = shallowRef("");
 const adding = shallowRef(false);
@@ -324,7 +326,7 @@ function remove() {
                 @wheel="onTreeWheel"
             >
                 <div class="tree-scaled" :style="{transform: `scale(${treeZoom / 100})`}">
-                    <RelationBranch :key="selected.id" :node="selected" :focus-id="focus?.id" :path="[]" :chapters="chapters" :reads="reads" :client="client" :drafts="drafts" @focus="focus = $event" @open="openTarget" @edit="extend" @revise="revise" />
+                    <RelationBranch :key="selected.id" :node="selected" :focus-id="focus?.id" :path="[]" :chapters="chapters" :reads="reads" :client="client" :drafts="drafts" :idea-graph="ideaGraph" @focus="focus = $event" @open="openTarget" @edit="extend" @revise="revise" />
                 </div>
             </div>
             <div class="floating-zoom nb-ui-popover-surface">

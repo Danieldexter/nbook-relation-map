@@ -1,7 +1,7 @@
 {
   "manifest": {
     "displayName": "关系树与点图",
-    "description": "从人物与组织出发，浏览关系树、对照多个起点，或在可拖拽的点图中探索作品。"
+    "description": "浏览卷章和剧情线，在画布上连接灵感，用关系树和点图查看人物、剧情与章节之间的联系。"
   },
   "views": {
     "map": {
@@ -19,6 +19,10 @@
     "plan": "计划",
     "expand": "展开{{name}}",
     "collapse": "收起{{name}}",
+    "expandAll": "全部展开",
+    "collapseAll": "全部收起",
+    "filter": "筛选章节或分组…",
+    "viewInRelations": "在关系图中查看",
     "noChapters": "还没有章节目录",
     "noChanges": "还没有关联的剧情变更",
     "showLines": "查看剧情线",
@@ -26,7 +30,9 @@
     "binderFailed": "卷章目录读不出来，请重试。",
     "linesFailed": "剧情线读不出来，请重试。",
     "changesFailed": "这条剧情线的关联读不出来，请重试。",
-    "openFailed": "节点打开失败，请重试。"
+    "openFailed": "节点打开失败，请重试。",
+    "openPage": "在编辑区打开",
+    "importDrafts": "复制旧草稿"
   },
   "ideas": {
     "title": "灵感画布",
@@ -139,14 +145,40 @@
   },
   "page": {
     "unbound": "打开作品后可用",
+    "moreUnknown": "再显示",
+    "more": "再显示（还有 {{count}} 项）",
     "loading": "读取中…",
-    "failed": "剧情的数据读不出来：{{reason}}",
     "retry": "重试",
+    "failed": "剧情的数据读不出来：{{reason}}",
     "lineMissing": "这条线读不到",
     "plot": "剧情",
-    "more": "再显示（还有 {{count}} 项）",
-    "moreUnknown": "再显示",
     "notFound": "找不到这个条目",
     "deletedEntry": "已删除的条目"
+  },
+  "sidebar": {
+    "lines": "剧情线",
+    "noLines": "还没有剧情线"
+  },
+  "editorPages": {
+    "content": {
+      "title": "内容导图"
+    }
+  },
+  "commands": {
+    "open-map": {
+      "title": "内容导图"
+    }
+  },
+  "migration": {
+    "intro": "复制当前作品的旧草稿。请先保存并关闭其他窗口的画布。",
+    "counts": "旧版 {{source}} 项，插件 {{target}} 项",
+    "board": "灵感画布",
+    "graph": "关系草稿",
+    "empty": "没有旧记录",
+    "same": "内容已一致",
+    "conflict": "目标有不同草稿，保留两份",
+    "copy": "可以复制",
+    "failed": "读取或复制失败，请重新检查",
+    "apply": "确认复制"
   }
 }

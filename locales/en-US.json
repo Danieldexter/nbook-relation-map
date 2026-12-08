@@ -1,7 +1,7 @@
 {
   "manifest": {
     "displayName": "Relationship Maps",
-    "description": "Explore character relationships as a tree or an interactive network."
+    "description": "Browse chapters and plot lines, connect ideas on a canvas, and explore relationships as a tree or network."
   },
   "views": {
     "map": {
@@ -19,6 +19,10 @@
     "plan": "Planned",
     "expand": "Expand {{name}}",
     "collapse": "Collapse {{name}}",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "filter": "Filter chapters or groups…",
+    "viewInRelations": "View in relations",
     "noChapters": "No chapter outline yet",
     "noChanges": "No linked story changes yet",
     "showLines": "View plot lines",
@@ -26,7 +30,9 @@
     "binderFailed": "The chapter outline could not be loaded. Try again.",
     "linesFailed": "Plot lines could not be loaded. Try again.",
     "changesFailed": "Links for this plot line could not be loaded. Try again.",
-    "openFailed": "The node could not be opened. Try again."
+    "openFailed": "The node could not be opened. Try again.",
+    "openPage": "Open in editor",
+    "importDrafts": "Copy old drafts"
   },
   "ideas": {
     "title": "Idea canvas",
@@ -139,14 +145,40 @@
   },
   "page": {
     "unbound": "Available after opening a work",
+    "moreUnknown": "Show more",
+    "more": "Show more ({{count}} left)",
     "loading": "Loading…",
-    "failed": "The plot data could not be read: {{reason}}",
     "retry": "Retry",
+    "failed": "The plot data could not be read: {{reason}}",
     "lineMissing": "This line cannot be read",
     "plot": "Plot",
-    "more": "Show more ({{count}} left)",
-    "moreUnknown": "Show more",
     "notFound": "This entry was not found",
     "deletedEntry": "Deleted entry"
+  },
+  "sidebar": {
+    "lines": "Plot lines",
+    "noLines": "No plot lines yet"
+  },
+  "editorPages": {
+    "content": {
+      "title": "Content map"
+    }
+  },
+  "commands": {
+    "open-map": {
+      "title": "Content map"
+    }
+  },
+  "migration": {
+    "intro": "Copy saved drafts for this project. Save and close canvases in other windows first.",
+    "counts": "Old: {{source}}, plugin: {{target}}",
+    "board": "Idea board",
+    "graph": "Relations",
+    "empty": "No old record",
+    "same": "Already identical",
+    "conflict": "Different drafts exist. Both are kept.",
+    "copy": "Ready to copy",
+    "failed": "Could not read or copy drafts. Check again.",
+    "apply": "Copy drafts"
   }
 }
